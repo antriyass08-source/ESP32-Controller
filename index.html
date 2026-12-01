@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ESP32 Controller</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      margin: 20px auto;
+      border-radius: 15px;
+      max-width: 400px;
+    }
+
+    button {
+      padding: 12px 22px;
+      margin: 8px;
+      border: none;
+      border-radius: 8px;
+      background: #38bdf8;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    input {
+      width: 90%;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>ESP32 CONTROL</h1>
+  <p>Servo and LED Dashboard</p>
+
+  <div class="card">
+    <h2>Servo Control</h2>
+    <h3 id="angle">90°</h3>
+
+    <input type="range" min="0" max="180"
+      value="90" oninput="moveServo(this.value)">
+
+    <br><br>
+
+    <button onclick="moveServo(0)">0°</button>
+    <button onclick="moveServo(90)">90°</button>
+    <button onclick="moveServo(180)">180°</button>
+  </div>
+
+  <div class="card">
+    <h2>LED Control</h2>
+    <button onclick="controlLED('on')">LED ON</button>
+    <button onclick="controlLED('off')">LED OFF</button>
+  </div>
+
+  <script>
+    function moveServo(value) {
+      document.getElementById("angle").innerHTML = value + "°";
+      fetch("http://192.168.4.1/move?angle=" + value);
+    }
+
+    function controlLED(state) {
+      fetch("http://192.168.4.1/led?state=" + state);
+    }
+  </script>
+
+</body>
+</html>
